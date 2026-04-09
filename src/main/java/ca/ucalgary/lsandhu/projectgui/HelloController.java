@@ -42,18 +42,26 @@ public class HelloController {
     }
 
     @FXML
+    protected void handleNavToAddMood() {
+        showInputView();
+        statusBar.setText("Enter mood details below.");
+    }
+
+    @FXML
     protected void handleAddMoodLog() {
         showInputView();
-        try {
-            String date = dateInput.getText();
-            double rating = Double.parseDouble(moodInput.getText());
-            Emotion selectedEmotion = emotionComboBox.getValue();
 
-            if (date.isEmpty() || moodInput.getText().isEmpty() || selectedEmotion == null) {
-                showAlert("Input Error", "Missing Information",
-                        "Please fill out the date, rating, and emotion.");
-                return;
-            }
+        String date = dateInput.getText();
+        Emotion selectedEmotion = emotionComboBox.getValue();
+
+        if (date.isEmpty() || moodInput.getText().isEmpty() || selectedEmotion == null) {
+            showAlert("Input Error", "Missing Information",
+                    "Please fill out the date, rating, and emotion.");
+            return;
+        }
+
+        try {
+            double rating = Double.parseDouble(moodInput.getText());
 
             ArrayList<Emotion> emotions = new ArrayList<>();
             emotions.add(selectedEmotion);

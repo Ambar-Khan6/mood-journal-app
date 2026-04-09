@@ -48,7 +48,7 @@
                                 <Font name="System Bold" size="14.0" />
                             </font>
                         </Label>
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAddMoodLog" text="1. Add Mood Log" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddMood" text="1. Add Mood Log" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="2. Add Reflection" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="3. View All Entries" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="4. View by Date" />
