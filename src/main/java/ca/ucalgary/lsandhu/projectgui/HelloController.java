@@ -74,6 +74,8 @@ public class HelloController {
 
     @FXML
     protected void handleViewMoodLogs() {
+        showResultsView("Previous Mood Logs");
+
         entriesContainer.getChildren().clear();
         ArrayList<JournalEntry> entries = journal.getAllEntries();
 
