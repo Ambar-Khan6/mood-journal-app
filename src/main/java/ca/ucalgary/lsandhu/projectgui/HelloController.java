@@ -159,4 +159,14 @@ public class HelloController {
             }
         });
     }
+
+    public MoodJournal getJournal() {
+        return this.journal;
+    }
+
+    public void setStatusBarText(String message) {
+        if (statusBar != null) {
+            statusBar.setText(message);
+        }
+    }
 }
