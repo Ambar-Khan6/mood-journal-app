@@ -88,7 +88,7 @@
                         <HBox spacing="10.0">
                             <children>
                                 <TextField fx:id="dateInput" prefWidth="120.0" promptText="YYYY-MM-DD" />
-                                <TextField fx:id="moodInput" prefWidth="100.0" promptText="Rating (1-10)" />
+                                <TextField fx:id="moodInput" prefWidth="100.0" promptText="Rating (1.0-10.0)" />
                                 <ComboBox fx:id="emotionComboBox" prefWidth="150.0" promptText="Select Emotion" />
                                 <Button mnemonicParsing="false" onAction="#handleAddMoodLog" text="Submit" />
                             </children>

@@ -63,7 +63,6 @@ public class HelloController {
             if (journal.addMoodLog(entry)) {
                 statusBar.setText("Mood log added for " + date);
                 clearInputs();
-                handleViewMoodLogs();
             } else {
                 statusBar.setText("Duplicate entry for this date.");
             }
@@ -107,6 +106,7 @@ public class HelloController {
         entriesContainer.getChildren().clear();
         String result = Menu.getMostFrequentEmotion(journal);
         displayInResults(result);
+        statusBar.setText("Showing most frequent emotion(s).");
     }
 
     public void handleCopingStrategies(ActionEvent actionEvent) {
@@ -114,6 +114,7 @@ public class HelloController {
         entriesContainer.getChildren().clear();
         String result = Menu.recommendCopingStrategies(journal);
         displayInResults(result);
+        statusBar.setText("Showing recommended coping strategies.");
     }
 
     private void displayInResults(String text) {
