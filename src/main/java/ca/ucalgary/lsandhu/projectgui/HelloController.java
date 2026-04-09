@@ -2,13 +2,10 @@ package ca.ucalgary.lsandhu.projectgui;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
-import javafx.scene.control.TextInputDialog;
 import java.util.Optional;
 
 public class HelloController {
@@ -52,8 +49,9 @@ public class HelloController {
             double rating = Double.parseDouble(moodInput.getText());
             Emotion selectedEmotion = emotionComboBox.getValue();
 
-            if (selectedEmotion == null) {
-                statusBar.setText("Please select an emotion.");
+            if (date.isEmpty() || moodInput.getText().isEmpty() || selectedEmotion == null) {
+                showAlert("Input Error", "Missing Information",
+                        "Please fill out the date, rating, and emotion.");
                 return;
             }
 
@@ -168,5 +166,13 @@ public class HelloController {
         if (statusBar != null) {
             statusBar.setText(message);
         }
+    }
+
+    private void showAlert(String title, String header, String content) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 }
