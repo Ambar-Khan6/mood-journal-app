@@ -20,8 +20,8 @@
         <menus>
           <Menu mnemonicParsing="false" text="File">
             <items>
-                <MenuItem mnemonicParsing="false" text="Save to CSV" />
-                <MenuItem mnemonicParsing="false" text="Load from CSV" />
+                <MenuItem mnemonicParsing="false" onAction="#handleSaveToCSV" text="Save to CSV" />
+                <MenuItem mnemonicParsing="false" onAction="#handleLoadFromCSV" text="Load from CSV" />
                 <MenuItem mnemonicParsing="false" text="Close" />
             </items>
           </Menu>
@@ -41,14 +41,14 @@
    <left>
        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="280.0" BorderPane.alignment="CENTER">
             <content>
-                <VBox spacing="8.0">
+                <VBox spacing="20.0">
                     <children>
                         <Label text="Menu">
                             <font>
                                 <Font name="System Bold" size="14.0" />
                             </font>
                         </Label>
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAddMoodLog" text="1. Add Mood Log" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddMood" text="1. Add Mood Log" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="2. Add Reflection" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="3. View All Entries" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="4. View by Date" />
@@ -62,9 +62,7 @@
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="12. Mood Streaks" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="13. Predict Mood" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleCopingStrategies" text="14. Coping Strategies" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="15. Save to CSV" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="16. Load from CSV" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="17. Exit" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="15. Exit" />
                     </children>
                     <padding>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
@@ -82,26 +80,33 @@
                     </font>
                 </Label>
 
-                <VBox spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 10; -fx-border-color: #cccccc;">
+                <VBox fx:id="inputArea" spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 10; -fx-border-color: #cccccc;">
                     <children>
                         <Label text="Log Entry Details" />
                         <HBox spacing="10.0">
                             <children>
                                 <TextField fx:id="dateInput" prefWidth="120.0" promptText="YYYY-MM-DD" />
-                                <TextField fx:id="moodInput" prefWidth="100.0" promptText="Rating (1-10)" />
+                                <TextField fx:id="moodInput" prefWidth="100.0" promptText="Rating (1.0-10.0)" />
                                 <ComboBox fx:id="emotionComboBox" prefWidth="150.0" promptText="Select Emotion" />
                                 <Button mnemonicParsing="false" onAction="#handleAddMoodLog" text="Submit" />
                             </children>
                         </HBox>
                     </children>
                 </VBox>
-
-                <Label text="Results:" />
-                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-                    <content>
-                        <VBox fx:id="entriesContainer" spacing="10.0" />
-                    </content>
-                </ScrollPane>
+                <VBox fx:id="resultsArea" spacing="10.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="resultsHeader" text="Journal Entries:">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox fx:id="entriesContainer" spacing="10.0" style="-fx-padding: 10;" />
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
             </children>
             <padding>
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

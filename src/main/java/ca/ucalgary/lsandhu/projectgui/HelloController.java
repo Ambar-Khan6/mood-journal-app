@@ -2,67 +2,141 @@ package ca.ucalgary.lsandhu.projectgui;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
+import java.util.Optional;
 
+
+/**
+ * Controller for the Mood Journal GUI.
+ */
 public class HelloController {
-    @FXML private VBox entriesContainer;
-    @FXML private Label statusBar;
-    @FXML private TextField dateInput;
-    @FXML private TextField moodInput;
-    @FXML private ComboBox<Emotion> emotionComboBox;
 
+    @FXML private VBox inputArea; // The area where you type new logs
+    @FXML private VBox resultsArea; // The area where logs/analysis are shown
+    @FXML private Label resultsHeader; // The title for the results section
+    @FXML private VBox entriesContainer; // The list where entries are added
+    @FXML private Label statusBar; // The text bar at the very bottom
+    @FXML private TextField dateInput; // Date text box
+    @FXML private TextField moodInput; // Rating text box
+    @FXML private ComboBox<Emotion> emotionComboBox; // Emotion dropdown
+
+    // The object that stores all our logs
     private MoodJournal journal = new MoodJournal();
 
+    /**
+     * Sets up the app when it first opens.
+     */
     @FXML
     public void initialize() {
+
+        // Put all emotions into the dropdown menu
         emotionComboBox.getItems().setAll(Emotion.values());
+
+        // Start by showing the input form
+        showInputView();
     }
 
+    /**
+     * Shows the input form and hides the results list.
+     */
+    private void showInputView() {
+        inputArea.setVisible(true);
+        inputArea.setManaged(true);
+        resultsArea.setVisible(false);
+        resultsArea.setManaged(false);
+    }
+
+    /**
+     * Shows the results list and hides the input form.
+     * @param headerText The title to show at the top of the results.
+     */
+    private void showResultsView(String headerText) {
+        inputArea.setVisible(false);
+        inputArea.setManaged(false);
+        resultsArea.setVisible(true);
+        resultsArea.setManaged(true);
+        resultsHeader.setText(headerText);
+    }
+
+    /**
+     * Goes back to the 'Add Mood Log' screen.
+     */
+    @FXML
+    protected void handleNavToAddMood() {
+        showInputView();
+        statusBar.setText("Enter mood details below.");
+    }
+
+
+    /**
+     * Validates and saves a new mood log.
+     */
     @FXML
     protected void handleAddMoodLog() {
+
+        // Switch the screen view to show the input form
+        showInputView();
+
+        String date = dateInput.getText();
+        Emotion selectedEmotion = emotionComboBox.getValue();
+
+        // Stop here and let user know if anything is left blank
+        if (date.isEmpty() || moodInput.getText().isEmpty() || selectedEmotion == null) {
+            showAlert("Input Error", "Missing Information",
+                    "Please fill out the date, rating, and emotion.");
+            return;
+        }
+
         try {
-            String date = dateInput.getText();
+
+            // Turn the rating text into a number
             double rating = Double.parseDouble(moodInput.getText());
-            Emotion selectedEmotion = emotionComboBox.getValue();
 
-            if (selectedEmotion == null) {
-                statusBar.setText("Please select an emotion.");
-                return;
-            }
-
+            // Create the entry object
             ArrayList<Emotion> emotions = new ArrayList<>();
             emotions.add(selectedEmotion);
-
             MoodLogEntry entry = new MoodLogEntry(date, rating, emotions);
 
+            // Add to the journal and check for duplicate dates
             if (journal.addMoodLog(entry)) {
                 statusBar.setText("Mood log added for " + date);
-                clearInputs();
-                handleViewMoodLogs();
+                clearInputs(); // Wipe boxes for next entry
             } else {
                 statusBar.setText("Duplicate entry for this date.");
             }
         } catch (NumberFormatException e) {
+            // If the user typed something instead of a number
             statusBar.setText("Invalid rating. Use a number (1.0 - 10.0)");
         }
     }
 
+    /**
+     * Shows all the logs we have saved so far.
+     */
     @FXML
     protected void handleViewMoodLogs() {
-        entriesContainer.getChildren().clear();
+
+        // Switch the screen view to show the results list
+        showResultsView("Previous Mood Logs");
+
+        entriesContainer.getChildren().clear(); // Clear old list from screen
+
+        // Get the list of every entry currently stored in the journal
         ArrayList<JournalEntry> entries = journal.getAllEntries();
 
+        // Stop here and let user know if nothing is saved yet
         if (entries.isEmpty()) {
             statusBar.setText("No entries to display.");
             return;
         }
 
+        // Loop through every entry we found in the journal
         for (JournalEntry entry : entries) {
+
+            // Display if it is a Mood Log
             if (entry instanceof MoodLogEntry) {
                 Label label = new Label(entry.displayEntry());
                 label.setStyle("-fx-padding: 10; -fx-border-color: #eee; -fx-border-width: 0 0 1 0;");
@@ -72,18 +146,150 @@ public class HelloController {
         statusBar.setText("Showing all mood logs.");
     }
 
+    /**
+     * Resets the input fields so the user can type a fresh entry.
+     */
     private void clearInputs() {
-        dateInput.clear();
-        moodInput.clear();
+        dateInput.clear(); // Clears the date box
+        moodInput.clear(); // Clears the rating box
         if (emotionComboBox != null) {
+
+            // Unselects whatever emotion was chosen in the dropdown
             emotionComboBox.getSelectionModel().clearSelection();
         }
     }
 
-
+    /**
+     * Shows which emotions appear most often in the journal.
+     */
     public void handleFrequentEmotions(ActionEvent actionEvent) {
+
+        // Switch the screen view to show the results list
+        showResultsView("Most Frequent Emotions");
+
+        // Clear out any old text on the screen
+        entriesContainer.getChildren().clear();
+
+        // Ask the Menu class to calculate the stats
+        String result = Menu.getMostFrequentEmotion(journal);
+
+        // Show calculation on the screen
+        displayInResults(result);
+        statusBar.setText("Showing most frequent emotion(s).");
     }
 
+    /**
+     * Shows helpful coping strategies based on the users mood history.
+     */
     public void handleCopingStrategies(ActionEvent actionEvent) {
+
+        // Switch the screen view to show the results list
+        showResultsView("Recommended Coping Strategies");
+
+        // Clear out any old text on the screen
+        entriesContainer.getChildren().clear();
+
+        // Get the recommendations from the Menu class
+        String result = Menu.recommendCopingStrategies(journal);
+
+        // Show the tips on the screen
+        displayInResults(result);
+        statusBar.setText("Showing recommended coping strategies.");
+    }
+
+    /**
+     * Helper to format and add text to the results area.
+     * @param text The string to display.
+     */
+    private void displayInResults(String text) {
+        Label label = new Label(text);
+        label.setWrapText(true); // Makes sure long sentences wrap to the next line
+
+        // Adds padding and a border so it looks organized
+        label.setStyle("-fx-padding: 10; -fx-border-color: #ddd; -fx-border-width: 0 0 1 0; -fx-font-size: 14;");
+        entriesContainer.getChildren().add(label);
+    }
+
+    /**
+     * Save all data into a file.
+     */
+    @FXML
+    public void handleSaveToCSV(ActionEvent actionEvent) {
+
+        // Create a popup box asking for a filename
+        TextInputDialog dialog = new TextInputDialog("journal.csv");
+        dialog.setTitle("Save to CSV");
+        dialog.setHeaderText("Save your Mood Journal");
+        dialog.setContentText("Please enter the file name:");
+
+        // If the user clicks "OK", save the file
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(fileName -> {
+            FileHandler.saveToCSV(journal, fileName);
+            statusBar.setText("Journal saved to " + fileName);
+        });
+    }
+
+    /**
+     * Load data from a file.
+     */
+    @FXML
+    public void handleLoadFromCSV(ActionEvent actionEvent) {
+
+        // Create a popup box asking which file to open
+        TextInputDialog dialog = new TextInputDialog("journal.csv");
+        dialog.setTitle("Load from CSV");
+        dialog.setHeaderText("Load a Mood Journal");
+        dialog.setContentText("Please enter the file name to load:");
+
+        // If the user clicks "OK", try to load the data
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(fileName -> {
+            try {
+
+                // Read the file and fill the journal object
+                FileHandler.loadFromCSV(journal, fileName);
+                statusBar.setText("Successfully loaded " + fileName);
+
+                // Go back to the home page so the user can start adding logs
+                showInputView();
+            } catch (Exception e) {
+
+                // If the file name was wrong or the file is missing
+                statusBar.setText("Error: Could not load file. Make sure it exists.");
+            }
+        });
+    }
+
+    /**
+     * Gives the Main class access to the journal.
+     * @return The current journal data
+     */
+    public MoodJournal getJournal() {
+        return this.journal;
+    }
+
+    /**
+     * Allows other classes to change the text at the bottom of the screen.
+     * @param message The text to show in the status bar.
+     */
+    public void setStatusBarText(String message) {
+        if (statusBar != null) {
+            statusBar.setText(message);
+        }
+    }
+
+    /**
+     * Helper to show a separate error window.
+     * @param title   The text shown in the top bar of the window.
+     * @param header  The main error heading.
+     * @param content The explanation of the error.
+     */
+    private void showAlert(String title, String header, String content) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        alert.showAndWait(); // Waits for user to click 'OK'
     }
 }
