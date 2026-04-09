@@ -10,6 +10,9 @@ import javafx.scene.layout.VBox;
 import java.util.ArrayList;
 
 public class HelloController {
+    @FXML private VBox inputArea;
+    @FXML private VBox resultsArea;
+    @FXML private Label resultsHeader;
     @FXML private VBox entriesContainer;
     @FXML private Label statusBar;
     @FXML private TextField dateInput;
@@ -21,10 +24,27 @@ public class HelloController {
     @FXML
     public void initialize() {
         emotionComboBox.getItems().setAll(Emotion.values());
+        showInputView();
+    }
+
+    private void showInputView() {
+        inputArea.setVisible(true);
+        inputArea.setManaged(true);
+        resultsArea.setVisible(false);
+        resultsArea.setManaged(false);
+    }
+
+    private void showResultsView(String headerText) {
+        inputArea.setVisible(false);
+        inputArea.setManaged(false);
+        resultsArea.setVisible(true);
+        resultsArea.setManaged(true);
+        resultsHeader.setText(headerText);
     }
 
     @FXML
     protected void handleAddMoodLog() {
+        showInputView();
         try {
             String date = dateInput.getText();
             double rating = Double.parseDouble(moodInput.getText());
@@ -80,10 +100,24 @@ public class HelloController {
         }
     }
 
-
     public void handleFrequentEmotions(ActionEvent actionEvent) {
+        showResultsView("Most Frequent Emotions");
+        entriesContainer.getChildren().clear();
+        String result = Menu.getMostFrequentEmotion(journal);
+        displayInResults(result);
     }
 
     public void handleCopingStrategies(ActionEvent actionEvent) {
+        showResultsView("Recommended Coping Strategies");
+        entriesContainer.getChildren().clear();
+        String result = Menu.recommendCopingStrategies(journal);
+        displayInResults(result);
+    }
+
+    private void displayInResults(String text) {
+        Label label = new Label(text);
+        label.setWrapText(true);
+        label.setStyle("-fx-padding: 10; -fx-border-color: #ddd; -fx-border-width: 0 0 1 0; -fx-font-size: 14;");
+        entriesContainer.getChildren().add(label);
     }
 }

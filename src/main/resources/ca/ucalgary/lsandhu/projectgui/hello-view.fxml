@@ -82,7 +82,7 @@
                     </font>
                 </Label>
 
-                <VBox spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 10; -fx-border-color: #cccccc;">
+                <VBox fx:id="inputArea" spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 10; -fx-border-color: #cccccc;">
                     <children>
                         <Label text="Log Entry Details" />
                         <HBox spacing="10.0">
@@ -95,13 +95,20 @@
                         </HBox>
                     </children>
                 </VBox>
-
-                <Label text="Results:" />
-                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-                    <content>
-                        <VBox fx:id="entriesContainer" spacing="10.0" />
-                    </content>
-                </ScrollPane>
+                <VBox fx:id="resultsArea" spacing="10.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="resultsHeader" text="Journal Entries:">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox fx:id="entriesContainer" spacing="10.0" style="-fx-padding: 10;" />
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
             </children>
             <padding>
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
