@@ -8,6 +8,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
+import javafx.scene.control.TextInputDialog;
+import java.util.Optional;
 
 public class HelloController {
     @FXML private VBox inputArea;
@@ -122,5 +124,39 @@ public class HelloController {
         label.setWrapText(true);
         label.setStyle("-fx-padding: 10; -fx-border-color: #ddd; -fx-border-width: 0 0 1 0; -fx-font-size: 14;");
         entriesContainer.getChildren().add(label);
+    }
+
+    @FXML
+    public void handleSaveToCSV(ActionEvent actionEvent) {
+        TextInputDialog dialog = new TextInputDialog("journal.csv");
+        dialog.setTitle("Save to CSV");
+        dialog.setHeaderText("Save your Mood Journal");
+        dialog.setContentText("Please enter the file name:");
+
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(fileName -> {
+            FileHandler.saveToCSV(journal, fileName);
+            statusBar.setText("Journal saved to " + fileName);
+        });
+    }
+
+    @FXML
+    public void handleLoadFromCSV(ActionEvent actionEvent) {
+        TextInputDialog dialog = new TextInputDialog("journal.csv");
+        dialog.setTitle("Load from CSV");
+        dialog.setHeaderText("Load a Mood Journal");
+        dialog.setContentText("Please enter the file name to load:");
+
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(fileName -> {
+            try {
+                FileHandler.loadFromCSV(journal, fileName);
+                statusBar.setText("Successfully loaded " + fileName);
+
+                showInputView();
+            } catch (Exception e) {
+                statusBar.setText("Error: Could not load file. Make sure it exists.");
+            }
+        });
     }
 }
