@@ -292,4 +292,20 @@ public class HelloController {
         alert.setContentText(content);
         alert.showAndWait(); // Waits for user to click 'OK'
     }
+
+
+    @FXML
+    public void handleAvgMoodWeek(ActionEvent actionEvent) {
+        showResultsView("Average Mood (Week)");
+        entriesContainer.getChildren().clear();
+        double weekly = journal.averageMoodWeek();
+        if (weekly == 0.0) displayInResults("No mood logs recorded.");
+        else displayInResults("Weekly average mood: " + weekly);
+        statusBar.setText("Showing weekly average mood.");
+    }
 }
+
+
+
+
+
