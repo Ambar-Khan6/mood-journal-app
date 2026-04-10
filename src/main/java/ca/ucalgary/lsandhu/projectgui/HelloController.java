@@ -303,6 +303,9 @@ public class HelloController {
         else displayInResults("Weekly average mood: " + weekly);
         statusBar.setText("Showing weekly average mood.");
     }
+
+
+
 }
 
 
