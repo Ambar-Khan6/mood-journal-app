@@ -346,7 +346,15 @@ public class HelloController {
         statusBar.setText("Showing best and worst mood days.");
     }
 
-
+    /**
+     * Handles the "Mood Trend" button click.
+     * Compares the two most recent mood log entries to determine
+     * whether the user's mood is increasing, decreasing, or staying the same,
+     * then displays the result in the results area.
+     * If fewer than two mood logs exist, displays an appropriate message.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
     @FXML
     public void handleMoodTrend(ActionEvent actionEvent) {
         showResultsView("Mood Trend");
