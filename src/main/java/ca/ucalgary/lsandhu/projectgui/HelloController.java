@@ -325,6 +325,15 @@ public class HelloController {
     }
 
 
+    @FXML
+    public void handleMoodTrend(ActionEvent actionEvent) {
+        showResultsView("Mood Trend");
+        entriesContainer.getChildren().clear();
+        displayInResults(journal.moodTrend());
+        statusBar.setText("Showing mood trend.");
+    }
+
+
 
 }
 
