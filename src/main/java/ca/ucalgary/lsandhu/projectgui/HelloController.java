@@ -305,6 +305,17 @@ public class HelloController {
     }
 
 
+    @FXML
+    public void handleAvgMoodMonth(ActionEvent actionEvent) {
+        showResultsView("Average Mood (Month)");
+        entriesContainer.getChildren().clear();
+        double monthly = journal.averageMoodMonth();
+        if (monthly == 0.0) displayInResults("No mood logs recorded.");
+        else displayInResults("Monthly average mood: " + monthly);
+        statusBar.setText("Showing monthly average mood.");
+    }
+
+
 
 }
 
