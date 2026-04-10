@@ -363,7 +363,15 @@ public class HelloController {
         statusBar.setText("Showing mood trend.");
     }
 
-
+    /**
+     * Handles the "Predict Mood" button click.
+     * Predicts the user's mood for the next day based on the weekly average
+     * of the most recent mood log entries, then displays the prediction
+     * in the results area.
+     * If no mood logs exist, displays an appropriate message.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
     @FXML
     public void handlePredictMood(ActionEvent actionEvent) {
         showResultsView("Predict Next Mood");
