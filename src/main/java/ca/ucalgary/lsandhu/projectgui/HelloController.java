@@ -334,6 +334,17 @@ public class HelloController {
     }
 
 
+    @FXML
+    public void handlePredictMood(ActionEvent actionEvent) {
+        showResultsView("Predict Next Mood");
+        entriesContainer.getChildren().clear();
+        double predicted = journal.predictNextMood();
+        if (predicted == 0.0) displayInResults("Not enough data to predict.");
+        else displayInResults("Predicted next mood: " + predicted);
+        statusBar.setText("Showing predicted next mood.");
+    }
+
+
 
 }
 
