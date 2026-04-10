@@ -293,7 +293,14 @@ public class HelloController {
         alert.showAndWait(); // Waits for user to click 'OK'
     }
 
-
+    /**
+     * Handles the "Average Mood (Week)" button click.
+     * Retrieves the average mood rating from the last 7 mood log entries
+     * and displays the result in the results area.
+     * If no mood logs exist, displays an appropriate message.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
     @FXML
     public void handleAvgMoodWeek(ActionEvent actionEvent) {
         showResultsView("Average Mood (Week)");
