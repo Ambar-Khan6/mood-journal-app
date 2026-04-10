@@ -311,7 +311,14 @@ public class HelloController {
         statusBar.setText("Showing weekly average mood.");
     }
 
-
+    /**
+     * Handles the "Average Mood (Month)" button click.
+     * Retrieves the average mood rating across all recorded mood log entries
+     * and displays the result in the results area.
+     * If no mood logs exist, displays an appropriate message.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
     @FXML
     public void handleAvgMoodMonth(ActionEvent actionEvent) {
         showResultsView("Average Mood (Month)");
