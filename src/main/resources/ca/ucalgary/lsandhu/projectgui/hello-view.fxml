@@ -54,8 +54,8 @@
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="4. View by Date" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewMoodLogs" text="5. View Mood Logs" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="6. View Reflections" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="7. Avg Mood (Week)" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="8. Avg Mood (Month)" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodWeek" text="7. Avg Mood (Week)" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodMonth" text="8. Avg Mood (Month)" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleFrequentEmotions" text="9. Frequent Emotions" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="10. Best/Worst Days" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="11. Mood Trend" />
