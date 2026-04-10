@@ -60,7 +60,7 @@
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleBestWorstDays" text="10. Best/Worst Days" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleMoodTrend" text="11. Mood Trend" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="12. Mood Streaks" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="13. Predict Mood" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handlePredictMood" text="13. Predict Mood" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleCopingStrategies" text="14. Coping Strategies" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="15. Exit" />
                     </children>
