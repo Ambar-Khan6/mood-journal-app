@@ -316,6 +316,15 @@ public class HelloController {
     }
 
 
+    @FXML
+    public void handleBestWorstDays(ActionEvent actionEvent) {
+        showResultsView("Best and Worst Mood Days");
+        entriesContainer.getChildren().clear();
+        displayInResults(journal.bestWorstMoodDays());
+        statusBar.setText("Showing best and worst mood days.");
+    }
+
+
 
 }
 
