@@ -329,7 +329,15 @@ public class HelloController {
         statusBar.setText("Showing monthly average mood.");
     }
 
-
+    /**
+     * Handles the "Best/Worst Days" button click.
+     * Finds the mood log entry with the highest rating (best day)
+     * and the entry with the lowest rating (worst day), then displays
+     * both results in the results area.
+     * If no mood logs exist, displays an appropriate message.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
     @FXML
     public void handleBestWorstDays(ActionEvent actionEvent) {
         showResultsView("Best and Worst Mood Days");
