@@ -5,7 +5,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
-
+/**
+ * @Authors: Lekha Sandhu, Sahaj Kaur, Ambar Khan
+ * @Date: 11 April 2026
+ * @Tutorial: T08
+ *<p>
+ * Controller for the Add Journal Reflection second window.
+ * Handles user input for adding a new journal reflection entry.
+ * This window is opened from the main window when button 2 is clicked.
+ */
 public class AddReflectionController {
 
     // The date text field in the second window

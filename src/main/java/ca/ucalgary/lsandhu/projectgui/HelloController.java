@@ -12,6 +12,10 @@ import java.util.Optional;
 
 /**
  * Controller for the Mood Journal GUI.
+ * <p>
+ * @Authors: Lekha Sandhu, Sahaj Kaur, Ambar Khan
+ * @Date: 11 April 2026
+ * @Tutorial: T08
  */
 public class HelloController {
 

@@ -9,6 +9,11 @@ import java.util.List;
 
 /**
  * The main entry point for the JavaFX application.
+ * <p>
+ * @Authors: Lekha Sandhu, Sahaj Kaur, Ambar Khan
+ * @Date: 11 April 2026
+ * @Tutorial: T08
+ *
  */
 public class Main extends Application{
 
