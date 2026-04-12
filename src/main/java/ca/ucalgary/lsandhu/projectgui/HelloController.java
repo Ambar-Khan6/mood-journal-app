@@ -407,7 +407,7 @@ public class HelloController {
 
     /**
      * Validates and saves a new journal reflection entry.
-     * Shows a pop-up if the date or text fields are empty.
+     * Shows a pop-up alert if the date or text fields are empty.
      * This is triggered when the user clicks Submit on the reflection form.
      */
     @FXML
@@ -415,7 +415,7 @@ public class HelloController {
         String date = reflectionDateInput.getText().trim();
         String text = reflectionTextInput.getText().trim();
 
-        // Show a pop-up alert if any field is left empty
+        // Show a pop-up if any field is left empty
         if (date.isEmpty() || text.isEmpty()) {
             showAlert("Input Error", "Missing Information",
                     "Please fill out both the date and the reflection text.");
