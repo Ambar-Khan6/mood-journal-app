@@ -535,12 +535,25 @@ public class HelloController {
             }
         }
 
-        // If not found display a message
+        // If not found, display a message
         if (!found) {
             displayInResults("No journal reflections recorded.");
         }
         statusBar.setText("Showing journal reflections.");
     }
+
+
+    @FXML
+    public void handleMoodStreaks(ActionEvent actionEvent) {
+        showResultsView("Longest Mood Streaks");
+        entriesContainer.getChildren().clear();
+
+        // Call the existing longestMoodStreaks method from Menu
+        String result = Menu.longestMoodStreaks(journal);
+        displayInResults(result);
+        statusBar.setText("Showing longest mood streaks.");
+    }
+
 }
 
 
