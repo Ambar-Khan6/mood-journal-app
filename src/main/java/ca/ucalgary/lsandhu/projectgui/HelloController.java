@@ -543,6 +543,14 @@ public class HelloController {
     }
 
 
+    /**
+     * Finds and displays the longest positive and negative mood streaks.
+     * A positive day is any day with a mood rating above 5.0.
+     * A negative day is any day with a mood rating of 5.0 or lower.
+     * This is triggered when the user clicks button 12 in the menu.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
     @FXML
     public void handleMoodStreaks(ActionEvent actionEvent) {
         showResultsView("Longest Mood Streaks");
