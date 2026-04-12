@@ -1,8 +1,5 @@
 package ca.ucalgary.lsandhu.projectgui;
 
-import org.testng.annotations.Test;
-
-import java.util.ArrayList;
 
 /**
  * @Authors: Lekha Sandhu, Sahaj Kaur, Ambar Khan
