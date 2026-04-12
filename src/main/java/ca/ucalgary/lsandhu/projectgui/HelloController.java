@@ -509,6 +509,13 @@ public class HelloController {
     }
 
 
+    /**
+     * Shows only the journal reflection entries from the journal.
+     * Skips mood log entries and only displays JournalReflectionEntry objects.
+     * This is triggered when the user clicks button 6 in the menu.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
     @FXML
     public void handleViewReflections(ActionEvent actionEvent) {
         showResultsView("Journal Reflections");
@@ -527,6 +534,7 @@ public class HelloController {
             }
         }
 
+        // If not found print a message
         if (!found) {
             displayInResults("No journal reflections recorded.");
         }
