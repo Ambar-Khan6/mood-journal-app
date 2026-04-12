@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Optional;
 
 
@@ -22,6 +23,10 @@ public class HelloController {
     @FXML private TextField dateInput; // Date text box
     @FXML private TextField moodInput; // Rating text box
     @FXML private ComboBox<Emotion> emotionComboBox; // Emotion dropdown
+    @FXML private VBox reflectionInputArea; // The area where you type reflections
+    @FXML private TextField reflectionDateInput; // Date field for reflections
+    @FXML private TextField reflectionTextInput; // Text field for reflection content
+    @FXML private TextField searchDateInput; // Date field for searching entries by date
 
     // The object that stores all our logs
     private MoodJournal journal = new MoodJournal();
@@ -67,6 +72,9 @@ public class HelloController {
     @FXML
     protected void handleNavToAddMood() {
         showInputView();
+        // Hide the reflection input area when going back to mood log
+        reflectionInputArea.setVisible(false);
+        reflectionInputArea.setManaged(false);
         statusBar.setText("Enter mood details below.");
     }
 
@@ -382,7 +390,177 @@ public class HelloController {
         statusBar.setText("Showing predicted next mood.");
     }
 
+    /**
+     * Shows the Add Journal Reflection input form and hides the mood log form.
+     * This is triggered when the user clicks button 2 in the menu.
+     */
+    @FXML
+    protected void handleNavToAddReflection() {
+        // Hide mood input, show reflection input, hide results
+        inputArea.setVisible(false);
+        inputArea.setManaged(false);
+        reflectionInputArea.setVisible(true);
+        reflectionInputArea.setManaged(true);
+        resultsArea.setVisible(false);
+        resultsArea.setManaged(false);
+        statusBar.setText("Enter reflection details below.");
+    }
 
+    /**
+     * Validates and saves a new journal reflection entry.
+     * Shows a pop-up alert if the date or text fields are empty.
+     * This is triggered when the user clicks Submit on the reflection form.
+     */
+    @FXML
+    protected void handleAddReflection() {
+        String date = reflectionDateInput.getText().trim();
+        String text = reflectionTextInput.getText().trim();
+
+        // Show a pop-up if any field is left empty
+        if (date.isEmpty() || text.isEmpty()) {
+            showAlert("Input Error", "Missing Information",
+                    "Please fill out both the date and the reflection text.");
+            return;
+        }
+
+        // Create the reflection entry object and add it to the journal
+        JournalReflectionEntry entry = new JournalReflectionEntry(date, text);
+        journal.addJournalReflection(entry);
+
+        // Clear the fields for the next entry
+        reflectionDateInput.clear();
+        reflectionTextInput.clear();
+        statusBar.setText("Journal reflection added for " + date);
+    }
+
+    /**
+     * Shows all journal entries both mood logs and reflections, sorted by date.
+     * Uses compareTo() from JournalEntry via Collections.sort().
+     * This is triggered when the user clicks button 3 in the menu.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
+    @FXML
+    public void handleViewAllEntries(ActionEvent actionEvent) {
+        showResultsView("All Journal Entries");
+        entriesContainer.getChildren().clear();
+
+        // Get all entries from the journal
+        ArrayList<JournalEntry> entries = journal.getAllEntries();
+
+        if (entries.isEmpty()) {
+            displayInResults("No entries recorded.");
+            statusBar.setText("No entries to display.");
+            return;
+        }
+
+        // Sort all entries by date using compareTo() from JournalEntry
+        Collections.sort(entries);
+
+        // Loop through and display every entry
+        for (JournalEntry entry : entries) {
+            Label label = new Label(entry.displayEntry());
+            label.setWrapText(true);
+            label.setStyle("-fx-padding: 10; -fx-border-color: #eee; -fx-border-width: 0 0 1 0;");
+            entriesContainer.getChildren().add(label);
+        }
+        statusBar.setText("Showing all entries sorted by date.");
+    }
+
+    /**
+     * Shows all entries recorded on a specific date entered by the user.
+     * Uses the entriesByDate HashMap for fast lookup.
+     * Shows a pop-up alert if the date field is empty.
+     * This is triggered when the user clicks the Search button on button 4.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
+    @FXML
+    public void handleViewEntriesByDate(ActionEvent actionEvent) {
+        showResultsView("Entries by Date");
+        entriesContainer.getChildren().clear();
+
+        String date = searchDateInput.getText().trim();
+
+        // Show a pop-up if the date field is empty
+        if (date.isEmpty()) {
+            showAlert("Input Error", "Missing Date",
+                    "Please enter a date to search (YYYY-MM-DD).");
+            return;
+        }
+
+        // Look up entries for that date in the HashMap
+        ArrayList<JournalEntry> entries = journal.getEntriesByDate().get(date);
+
+        // If entries don't exist or is empty display this message
+        if (entries == null || entries.isEmpty()) {
+            displayInResults("No entries found for " + date);
+            statusBar.setText("No entries found for " + date);
+            return;
+        }
+
+        // Display every entry found for that date
+        for (JournalEntry entry : entries) {
+            Label label = new Label(entry.displayEntry());
+            label.setWrapText(true);
+            label.setStyle("-fx-padding: 10; -fx-border-color: #eee; -fx-border-width: 0 0 1 0;");
+            entriesContainer.getChildren().add(label);
+        }
+        statusBar.setText("Showing entries for " + date);
+    }
+
+
+    /**
+     * Shows only the journal reflection entries from the journal.
+     * Skips mood log entries and only displays JournalReflectionEntry objects.
+     * This is triggered when the user clicks button 6 in the menu.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
+    @FXML
+    public void handleViewReflections(ActionEvent actionEvent) {
+        showResultsView("Journal Reflections");
+        entriesContainer.getChildren().clear();
+
+        boolean found = false;
+
+        // Loop through all entries and only show reflections
+        for (JournalEntry entry : journal.getAllEntries()) {
+            if (entry instanceof JournalReflectionEntry) {
+                Label label = new Label(entry.displayEntry());
+                label.setWrapText(true);
+                label.setStyle("-fx-padding: 10; -fx-border-color: #eee; -fx-border-width: 0 0 1 0;");
+                entriesContainer.getChildren().add(label);
+                found = true;
+            }
+        }
+
+        // If not found, display a message
+        if (!found) {
+            displayInResults("No journal reflections recorded.");
+        }
+        statusBar.setText("Showing journal reflections.");
+    }
+
+
+    /**
+     * Finds and displays the longest positive and negative mood streaks.
+     * A positive day is any day with a mood rating above 5.0.
+     * A negative day is any day with a mood rating of 5.0 or lower.
+     * This is triggered when the user clicks button 12 in the menu.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
+    @FXML
+    public void handleMoodStreaks(ActionEvent actionEvent) {
+        showResultsView("Longest Mood Streaks");
+        entriesContainer.getChildren().clear();
+
+        // Call the existing longestMoodStreaks method from Menu
+        String result = Menu.longestMoodStreaks(journal);
+        displayInResults(result);
+        statusBar.setText("Showing longest mood streaks.");
+    }
 
 }
 
