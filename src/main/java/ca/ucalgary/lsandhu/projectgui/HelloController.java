@@ -299,94 +299,108 @@ public class HelloController {
         alert.showAndWait(); // Waits for user to click 'OK'
     }
 
-    /**
-     * Handles the "Average Mood (Week)" button click.
-     * Retrieves the average mood rating from the last 7 mood log entries
-     * and displays the result in the results area.
-     * If no mood logs exist, displays an appropriate message.
-     *
-     * @param actionEvent The button click event triggered by the user.
-     */
     @FXML
     public void handleAvgMoodWeek(ActionEvent actionEvent) {
+        // Switch to results view with appropriate title
         showResultsView("Average Mood (Week)");
+
+        // Clear any previously displayed results
         entriesContainer.getChildren().clear();
+
+        // Get average mood for the last 7 entries
         double weekly = journal.averageMoodWeek();
-        if (weekly == 0.0) displayInResults("No mood logs recorded.");
-        else displayInResults("Weekly average mood: " + weekly);
+
+        // If result is 0.0, assume no data is available
+        if (weekly == 0.0) {
+            displayInResults("No mood logs recorded.");
+        } else {
+            // Otherwise display the computed weekly average
+            displayInResults("Weekly average mood: " + weekly);
+        }
+
+        // Update status bar for user feedback
         statusBar.setText("Showing weekly average mood.");
     }
 
-    /**
-     * Handles the "Average Mood (Month)" button click.
-     * Retrieves the average mood rating across all recorded mood log entries
-     * and displays the result in the results area.
-     * If no mood logs exist, displays an appropriate message.
-     *
-     * @param actionEvent The button click event triggered by the user.
-     */
     @FXML
     public void handleAvgMoodMonth(ActionEvent actionEvent) {
+        // Switch to results view for monthly average
         showResultsView("Average Mood (Month)");
+
+        // Clear previous results
         entriesContainer.getChildren().clear();
+
+        // Get average mood across all entries
         double monthly = journal.averageMoodMonth();
-        if (monthly == 0.0) displayInResults("No mood logs recorded.");
-        else displayInResults("Monthly average mood: " + monthly);
+
+        // Handle case where no data exists
+        if (monthly == 0.0) {
+            displayInResults("No mood logs recorded.");
+        } else {
+            // Display calculated monthly average
+            displayInResults("Monthly average mood: " + monthly);
+        }
+
+        // Update status bar
         statusBar.setText("Showing monthly average mood.");
     }
 
-    /**
-     * Handles the "Best/Worst Days" button click.
-     * Finds the mood log entry with the highest rating (best day)
-     * and the entry with the lowest rating (worst day), then displays
-     * both results in the results area.
-     * If no mood logs exist, displays an appropriate message.
-     *
-     * @param actionEvent The button click event triggered by the user.
-     */
     @FXML
     public void handleBestWorstDays(ActionEvent actionEvent) {
+        // Switch to results view for best/worst days
         showResultsView("Best and Worst Mood Days");
+
+        // Clear previous results from UI
         entriesContainer.getChildren().clear();
+
+        // Fetch and display best and worst mood entries
         displayInResults(journal.bestWorstMoodDays());
+
+        // Notify user via status bar
         statusBar.setText("Showing best and worst mood days.");
     }
 
-    /**
-     * Handles the "Mood Trend" button click.
-     * Compares the two most recent mood log entries to determine
-     * whether the user's mood is increasing, decreasing, or staying the same,
-     * then displays the result in the results area.
-     * If fewer than two mood logs exist, displays an appropriate message.
-     *
-     * @param actionEvent The button click event triggered by the user.
-     */
     @FXML
     public void handleMoodTrend(ActionEvent actionEvent) {
+        // Switch to results view for mood trend
         showResultsView("Mood Trend");
+
+        // Clear previous results
         entriesContainer.getChildren().clear();
+
+        // Display trend based on most recent entries
         displayInResults(journal.moodTrend());
+
+        // Update status bar
         statusBar.setText("Showing mood trend.");
     }
 
-    /**
-     * Handles the "Predict Mood" button click.
-     * Predicts the user's mood for the next day based on the weekly average
-     * of the most recent mood log entries, then displays the prediction
-     * in the results area.
-     * If no mood logs exist, displays an appropriate message.
-     *
-     * @param actionEvent The button click event triggered by the user.
-     */
     @FXML
     public void handlePredictMood(ActionEvent actionEvent) {
+        // Switch to results view for prediction
         showResultsView("Predict Next Mood");
+
+        // Clear previous results
         entriesContainer.getChildren().clear();
+
+        // Predict next mood based on recent data
         double predicted = journal.predictNextMood();
-        if (predicted == 0.0) displayInResults("Not enough data to predict.");
-        else displayInResults("Predicted next mood: " + predicted);
+
+        // If prediction returns 0.0, treat as insufficient data
+        if (predicted == 0.0) {
+            displayInResults("Not enough data to predict.");
+        } else {
+            // Display predicted mood value
+            displayInResults("Predicted next mood: " + predicted);
+        }
+
+        // Update status bar
         statusBar.setText("Showing predicted next mood.");
     }
+
+
+
+
 
      /**
      * Opens the Add Journal Reflection second window.
