@@ -405,6 +405,32 @@ public class HelloController {
         statusBar.setText("Enter reflection details below.");
     }
 
+    /**
+     * Validates and saves a new journal reflection entry.
+     * Shows a pop-up if the date or text fields are empty.
+     * This is triggered when the user clicks Submit on the reflection form.
+     */
+    @FXML
+    protected void handleAddReflection() {
+        String date = reflectionDateInput.getText().trim();
+        String text = reflectionTextInput.getText().trim();
+
+        // Show a pop-up alert if any field is left empty
+        if (date.isEmpty() || text.isEmpty()) {
+            showAlert("Input Error", "Missing Information",
+                    "Please fill out both the date and the reflection text.");
+            return;
+        }
+
+        // Create the reflection entry object and add it to the journal
+        JournalReflectionEntry entry = new JournalReflectionEntry(date, text);
+        journal.addJournalReflection(entry);
+
+        // Clear the fields for the next entry
+        reflectionDateInput.clear();
+        reflectionTextInput.clear();
+        statusBar.setText("Journal reflection added for " + date);
+    }
 
 }
 
