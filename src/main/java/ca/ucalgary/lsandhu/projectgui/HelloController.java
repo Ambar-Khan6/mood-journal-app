@@ -23,9 +23,6 @@ public class HelloController {
     @FXML private TextField dateInput; // Date text box
     @FXML private TextField moodInput; // Rating text box
     @FXML private ComboBox<Emotion> emotionComboBox; // Emotion dropdown
-    @FXML private VBox reflectionInputArea; // The area where you type reflections
-    @FXML private TextField reflectionDateInput; // Date field for reflections
-    @FXML private TextField reflectionTextInput; // Text field for reflection content
     @FXML private TextField searchDateInput; // Date field for searching entries by date
 
     // The object that stores all our logs
@@ -72,9 +69,6 @@ public class HelloController {
     @FXML
     protected void handleNavToAddMood() {
         showInputView();
-        // Hide the reflection input area when going back to mood log
-        reflectionInputArea.setVisible(false);
-        reflectionInputArea.setManaged(false);
         statusBar.setText("Enter mood details below.");
     }
 
@@ -428,33 +422,6 @@ public class HelloController {
             // If the fxml file could not be loaded show an error
             statusBar.setText("Error opening Add Reflection window.");
         }
-    }
-
-    /**
-     * Validates and saves a new journal reflection entry.
-     * Shows a pop-up alert if the date or text fields are empty.
-     * This is triggered when the user clicks Submit on the reflection form.
-     */
-    @FXML
-    protected void handleAddReflection() {
-        String date = reflectionDateInput.getText().trim();
-        String text = reflectionTextInput.getText().trim();
-
-        // Show a pop-up if any field is left empty
-        if (date.isEmpty() || text.isEmpty()) {
-            showAlert("Input Error", "Missing Information",
-                    "Please fill out both the date and the reflection text.");
-            return;
-        }
-
-        // Create the reflection entry object and add it to the journal
-        JournalReflectionEntry entry = new JournalReflectionEntry(date, text);
-        journal.addJournalReflection(entry);
-
-        // Clear the fields for the next entry
-        reflectionDateInput.clear();
-        reflectionTextInput.clear();
-        statusBar.setText("Journal reflection added for " + date);
     }
 
     /**
