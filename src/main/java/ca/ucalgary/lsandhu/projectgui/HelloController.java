@@ -434,7 +434,7 @@ public class HelloController {
     }
 
     /**
-     * Shows all journal entries — both mood logs and reflections — sorted by date.
+     * Shows all journal entries both mood logs and reflections, sorted by date.
      * Uses compareTo() from JournalEntry via Collections.sort().
      * This is triggered when the user clicks button 3 in the menu.
      *
