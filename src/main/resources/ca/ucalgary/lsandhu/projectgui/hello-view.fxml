@@ -62,8 +62,7 @@
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="12. Mood Streaks" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handlePredictMood" text="13. Predict Mood" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleCopingStrategies" text="14. Coping Strategies" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="15. Exit" />
-                    </children>
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleExit" text="15. Exit" />                    </children>
                     <padding>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                     </padding>
