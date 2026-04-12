@@ -23,9 +23,6 @@ public class HelloController {
     @FXML private TextField dateInput; // Date text box
     @FXML private TextField moodInput; // Rating text box
     @FXML private ComboBox<Emotion> emotionComboBox; // Emotion dropdown
-    @FXML private VBox reflectionInputArea; // The area where you type reflections
-    @FXML private TextField reflectionDateInput; // Date field for reflections
-    @FXML private TextField reflectionTextInput; // Text field for reflection content
     @FXML private TextField searchDateInput; // Date field for searching entries by date
 
     // The object that stores all our logs
@@ -72,9 +69,6 @@ public class HelloController {
     @FXML
     protected void handleNavToAddMood() {
         showInputView();
-        // Hide the reflection input area when going back to mood log
-        reflectionInputArea.setVisible(false);
-        reflectionInputArea.setManaged(false);
         statusBar.setText("Enter mood details below.");
     }
 
@@ -390,47 +384,44 @@ public class HelloController {
         statusBar.setText("Showing predicted next mood.");
     }
 
-    /**
-     * Shows the Add Journal Reflection input form and hides the mood log form.
+     /**
+     * Opens the Add Journal Reflection second window.
+     * Passes the shared journal object to the new window's controller
+     * so entries are saved to the same journal.
      * This is triggered when the user clicks button 2 in the menu.
      */
     @FXML
     protected void handleNavToAddReflection() {
-        // Hide mood input, show reflection input, hide results
-        inputArea.setVisible(false);
-        inputArea.setManaged(false);
-        reflectionInputArea.setVisible(true);
-        reflectionInputArea.setManaged(true);
-        resultsArea.setVisible(false);
-        resultsArea.setManaged(false);
-        statusBar.setText("Enter reflection details below.");
-    }
+        try {
+            // Load the fxml file for the second window
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(
+                    getClass().getResource("add-reflection-view.fxml")
+            );
 
-    /**
-     * Validates and saves a new journal reflection entry.
-     * Shows a pop-up alert if the date or text fields are empty.
-     * This is triggered when the user clicks Submit on the reflection form.
-     */
-    @FXML
-    protected void handleAddReflection() {
-        String date = reflectionDateInput.getText().trim();
-        String text = reflectionTextInput.getText().trim();
+            // Create the scene from the fxml
+            javafx.scene.Parent root = loader.load();
 
-        // Show a pop-up if any field is left empty
-        if (date.isEmpty() || text.isEmpty()) {
-            showAlert("Input Error", "Missing Information",
-                    "Please fill out both the date and the reflection text.");
-            return;
+            // Get the controller of the second window
+            AddReflectionController controller = loader.getController();
+
+            // Pass the journal to the second window so it saves to the same journal
+            controller.setJournal(journal);
+
+            // Create and configure the new stage (window)
+            javafx.stage.Stage stage = new javafx.stage.Stage();
+            stage.setTitle("Add Journal Reflection");
+            stage.setScene(new javafx.scene.Scene(root));
+
+            // Show the second window
+            stage.show();
+
+            // Update status bar in the main window
+            statusBar.setText("Add Reflection window opened.");
+
+        } catch (Exception e) {
+            // If the fxml file could not be loaded show an error
+            statusBar.setText("Error opening Add Reflection window.");
         }
-
-        // Create the reflection entry object and add it to the journal
-        JournalReflectionEntry entry = new JournalReflectionEntry(date, text);
-        journal.addJournalReflection(entry);
-
-        // Clear the fields for the next entry
-        reflectionDateInput.clear();
-        reflectionTextInput.clear();
-        statusBar.setText("Journal reflection added for " + date);
     }
 
     /**
