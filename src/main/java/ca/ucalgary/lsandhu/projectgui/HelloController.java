@@ -562,4 +562,13 @@ public class HelloController {
         statusBar.setText("Showing longest mood streaks.");
     }
 
+    /**
+     * Closes the application when the Exit button is clicked.
+     */
+    @FXML
+    public void handleExit(ActionEvent actionEvent) {
+        // Get the current stage (window) and close it
+        javafx.stage.Stage stage = (javafx.stage.Stage) statusBar.getScene().getWindow();
+        stage.close();
+    }
 }
