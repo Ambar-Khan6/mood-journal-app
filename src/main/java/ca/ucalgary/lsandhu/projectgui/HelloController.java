@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Optional;
 
 
@@ -432,6 +433,39 @@ public class HelloController {
         statusBar.setText("Journal reflection added for " + date);
     }
 
+    /**
+     * Shows all journal entries — both mood logs and reflections — sorted by date.
+     * Uses compareTo() from JournalEntry via Collections.sort().
+     * This is triggered when the user clicks button 3 in the menu.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
+    @FXML
+    public void handleViewAllEntries(ActionEvent actionEvent) {
+        showResultsView("All Journal Entries");
+        entriesContainer.getChildren().clear();
+
+        // Get all entries from the journal
+        ArrayList<JournalEntry> entries = journal.getAllEntries();
+
+        if (entries.isEmpty()) {
+            displayInResults("No entries recorded.");
+            statusBar.setText("No entries to display.");
+            return;
+        }
+
+        // Sort all entries by date using compareTo() from JournalEntry
+        Collections.sort(entries);
+
+        // Loop through and display every entry
+        for (JournalEntry entry : entries) {
+            Label label = new Label(entry.displayEntry());
+            label.setWrapText(true);
+            label.setStyle("-fx-padding: 10; -fx-border-color: #eee; -fx-border-width: 0 0 1 0;");
+            entriesContainer.getChildren().add(label);
+        }
+        statusBar.setText("Showing all entries sorted by date.");
+    }
 }
 
 
