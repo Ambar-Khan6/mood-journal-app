@@ -567,7 +567,7 @@ public class HelloController {
      */
     @FXML
     public void handleExit(ActionEvent actionEvent) {
-        // Get the current stage (window) and close it
+        // Get the current window and close it
         javafx.stage.Stage stage = (javafx.stage.Stage) statusBar.getScene().getWindow();
         stage.close();
     }
