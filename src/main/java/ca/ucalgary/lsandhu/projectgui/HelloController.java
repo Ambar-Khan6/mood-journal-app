@@ -389,6 +389,21 @@ public class HelloController {
         statusBar.setText("Showing predicted next mood.");
     }
 
+    /**
+     * Shows the Add Journal Reflection input form and hides the mood log form.
+     * This is triggered when the user clicks button 2 in the menu.
+     */
+    @FXML
+    protected void handleNavToAddReflection() {
+        // Hide mood input, show reflection input, hide results
+        inputArea.setVisible(false);
+        inputArea.setManaged(false);
+        reflectionInputArea.setVisible(true);
+        reflectionInputArea.setManaged(true);
+        resultsArea.setVisible(false);
+        resultsArea.setManaged(false);
+        statusBar.setText("Enter reflection details below.");
+    }
 
 
 }
