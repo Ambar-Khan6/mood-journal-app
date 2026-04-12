@@ -22,6 +22,10 @@ public class HelloController {
     @FXML private TextField dateInput; // Date text box
     @FXML private TextField moodInput; // Rating text box
     @FXML private ComboBox<Emotion> emotionComboBox; // Emotion dropdown
+    @FXML private VBox reflectionInputArea; // The area where you type reflections
+    @FXML private TextField reflectionDateInput; // Date field for reflections
+    @FXML private TextField reflectionTextInput; // Text field for reflection content
+    @FXML private TextField searchDateInput; // Date field for searching entries by date
 
     // The object that stores all our logs
     private MoodJournal journal = new MoodJournal();
@@ -67,6 +71,9 @@ public class HelloController {
     @FXML
     protected void handleNavToAddMood() {
         showInputView();
+        // Hide the reflection input area when going back to mood log
+        reflectionInputArea.setVisible(false);
+        reflectionInputArea.setManaged(false);
         statusBar.setText("Enter mood details below.");
     }
 
