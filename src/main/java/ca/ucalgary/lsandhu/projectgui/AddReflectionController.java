@@ -67,4 +67,16 @@ public class AddReflectionController {
         reflectionTextInput.clear();
     }
 
+    /**
+     * Closes the second window without saving anything.
+     * This is triggered when the user clicks the Cancel button.
+     */
+    @FXML
+    protected void handleCancel() {
+
+        // Get the current stage (this second window) and close it
+        Stage stage = (Stage) reflectionDateInput.getScene().getWindow();
+        stage.close();
+    }
+
 }
