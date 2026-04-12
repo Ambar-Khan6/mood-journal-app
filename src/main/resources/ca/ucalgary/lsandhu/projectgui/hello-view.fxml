@@ -10,36 +10,36 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.TextField?>
+
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.lsandhu.projectgui.HelloController">
-   <top>
-      <MenuBar BorderPane.alignment="CENTER">
-        <menus>
-          <Menu mnemonicParsing="false" text="File">
-            <items>
-                <MenuItem mnemonicParsing="false" onAction="#handleSaveToCSV" text="Save to CSV" />
-                <MenuItem mnemonicParsing="false" onAction="#handleLoadFromCSV" text="Load from CSV" />
-                <MenuItem mnemonicParsing="false" text="Close" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
-            <items>
-              <MenuItem mnemonicParsing="false" text="Delete" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem mnemonicParsing="false" text="About" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-   </top>
-   <left>
-       <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="280.0" BorderPane.alignment="CENTER">
+    <top>
+        <MenuBar BorderPane.alignment="CENTER">
+            <menus>
+                <Menu mnemonicParsing="false" text="File">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#handleSaveToCSV" text="Save to CSV" />
+                        <MenuItem mnemonicParsing="false" onAction="#handleLoadFromCSV" text="Load from CSV" />
+                        <MenuItem mnemonicParsing="false" text="Close" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Edit">
+                    <items>
+                        <MenuItem mnemonicParsing="false" text="Delete" />
+                    </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Help">
+                    <items>
+                        <MenuItem mnemonicParsing="false" text="About" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="280.0" BorderPane.alignment="CENTER">
             <content>
                 <VBox spacing="20.0">
                     <children>
@@ -49,17 +49,17 @@
                             </font>
                         </Label>
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddMood" text="1. Add Mood Log" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="2. Add Reflection" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="3. View All Entries" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="4. View by Date" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddReflection" text="2. Add Reflection" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewAllEntries" text="3. View All Entries" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewEntriesByDate" text="4. View by Date" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewMoodLogs" text="5. View Mood Logs" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="6. View Reflections" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewReflections" text="6. View Reflections" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodWeek" text="7. Avg Mood (Week)" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodMonth" text="8. Avg Mood (Month)" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleFrequentEmotions" text="9. Frequent Emotions" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleBestWorstDays" text="10. Best/Worst Days" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleMoodTrend" text="11. Mood Trend" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" text="12. Mood Streaks" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleMoodStreaks" text="12. Mood Streaks" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handlePredictMood" text="13. Predict Mood" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleCopingStrategies" text="14. Coping Strategies" />
                         <Button maxWidth="1.8E308" mnemonicParsing="false" text="15. Exit" />
@@ -69,8 +69,8 @@
                     </padding>
                 </VBox>
             </content>
-       </ScrollPane>
-   </left>
+        </ScrollPane>
+    </left>
     <center>
         <VBox spacing="15.0" BorderPane.alignment="CENTER">
             <children>
@@ -93,6 +93,27 @@
                         </HBox>
                     </children>
                 </VBox>
+
+                <VBox fx:id="reflectionInputArea" spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 10; -fx-border-color: #cccccc;" visible="false" managed="false">
+                    <children>
+                        <Label text="Add Journal Reflection" />
+                        <HBox spacing="10.0">
+                            <children>
+                                <TextField fx:id="reflectionDateInput" prefWidth="150.0" promptText="Date (YYYY-MM-DD)" />
+                                <TextField fx:id="reflectionTextInput" prefWidth="400.0" promptText="Enter your reflection here..." />
+                                <Button mnemonicParsing="false" onAction="#handleAddReflection" text="Submit" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox spacing="10.0">
+                    <children>
+                        <TextField fx:id="searchDateInput" prefWidth="180.0" promptText="Search by date (YYYY-MM-DD)" />
+                        <Button mnemonicParsing="false" onAction="#handleViewEntriesByDate" text="Search Entries by Date" />
+                    </children>
+                </HBox>
+
                 <VBox fx:id="resultsArea" spacing="10.0" VBox.vgrow="ALWAYS">
                     <children>
                         <Label fx:id="resultsHeader" text="Journal Entries:">
