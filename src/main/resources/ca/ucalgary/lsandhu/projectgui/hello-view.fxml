@@ -93,19 +93,6 @@
                     </children>
                 </VBox>
 
-                <VBox fx:id="reflectionInputArea" spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 10; -fx-border-color: #cccccc;" visible="false" managed="false">
-                    <children>
-                        <Label text="Add Journal Reflection" />
-                        <HBox spacing="10.0">
-                            <children>
-                                <TextField fx:id="reflectionDateInput" prefWidth="150.0" promptText="Date (YYYY-MM-DD)" />
-                                <TextField fx:id="reflectionTextInput" prefWidth="400.0" promptText="Enter your reflection here..." />
-                                <Button mnemonicParsing="false" onAction="#handleAddReflection" text="Submit" />
-                            </children>
-                        </HBox>
-                    </children>
-                </VBox>
-
                 <HBox spacing="10.0">
                     <children>
                         <TextField fx:id="searchDateInput" prefWidth="180.0" promptText="Search by date (YYYY-MM-DD)" />
