@@ -23,8 +23,8 @@
         </font>
     </Label>
 
-    <Label text="Date (YYYY-MM-DD)" />
-    <TextField fx:id="reflectionDateInput" prefWidth="460.0" promptText="e.g. 2026-04-11" />
+    <Label text="Date" />
+    <TextField fx:id="reflectionDateInput" prefWidth="460.0" promptText="YYYY-MM-DD" />
 
     <Label text="Reflection" />
     <TextField fx:id="reflectionTextInput" prefWidth="460.0" promptText="Enter your reflection here..." />
