@@ -466,6 +466,47 @@ public class HelloController {
         }
         statusBar.setText("Showing all entries sorted by date.");
     }
+
+    /**
+     * Shows all entries recorded on a specific date entered by the user.
+     * Uses the entriesByDate HashMap for fast lookup.
+     * Shows a pop-up alert if the date field is empty.
+     * This is triggered when the user clicks the Search button on button 4.
+     *
+     * @param actionEvent The button click event triggered by the user.
+     */
+    @FXML
+    public void handleViewEntriesByDate(ActionEvent actionEvent) {
+        showResultsView("Entries by Date");
+        entriesContainer.getChildren().clear();
+
+        String date = searchDateInput.getText().trim();
+
+        // Show a pop-up if the date field is empty
+        if (date.isEmpty()) {
+            showAlert("Input Error", "Missing Date",
+                    "Please enter a date to search (YYYY-MM-DD).");
+            return;
+        }
+
+        // Look up entries for that date in the HashMap
+        ArrayList<JournalEntry> entries = journal.getEntriesByDate().get(date);
+
+        if (entries == null || entries.isEmpty()) {
+            displayInResults("No entries found for " + date);
+            statusBar.setText("No entries found for " + date);
+            return;
+        }
+
+        // Display every entry found for that date
+        for (JournalEntry entry : entries) {
+            Label label = new Label(entry.displayEntry());
+            label.setWrapText(true);
+            label.setStyle("-fx-padding: 10; -fx-border-color: #eee; -fx-border-width: 0 0 1 0;");
+            entriesContainer.getChildren().add(label);
+        }
+        statusBar.setText("Showing entries for " + date);
+    }
 }
 
 
