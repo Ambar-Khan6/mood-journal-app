@@ -32,4 +32,39 @@ public class AddReflectionController {
         this.journal = journal;
     }
 
+    /**
+     * Validates the input fields and saves a new journal reflection entry.
+     * Shows an error message in the status label if any field is empty.
+     * Shows a confirmation message if the entry was saved successfully.
+     * This is triggered when the user clicks the Submit button.
+     */
+    @FXML
+    protected void handleSubmit() {
+
+        // Read what the user typed in each field and remove any extra spaces
+        String date = reflectionDateInput.getText().trim();
+        String text = reflectionTextInput.getText().trim();
+
+        // If either field is empty, show an error message and do not save
+        if (date.isEmpty() || text.isEmpty()) {
+            statusLabel.setText("Please fill out both the date and the reflection.");
+            statusLabel.setStyle("-fx-text-fill: red;");
+            return;
+        }
+
+        // Create a new JournalReflectionEntry object with the date and text
+        JournalReflectionEntry entry = new JournalReflectionEntry(date, text);
+
+        // Save the entry to the shared journal
+        journal.addJournalReflection(entry);
+
+        // Show a confirmation message in green
+        statusLabel.setText("Reflection added for " + date + "!");
+        statusLabel.setStyle("-fx-text-fill: green;");
+
+        // Clear the fields so the user can add another entry if they want
+        reflectionDateInput.clear();
+        reflectionTextInput.clear();
+    }
+
 }
