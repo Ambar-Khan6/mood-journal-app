@@ -492,6 +492,7 @@ public class HelloController {
         // Look up entries for that date in the HashMap
         ArrayList<JournalEntry> entries = journal.getEntriesByDate().get(date);
 
+        // If entries don't exist or is empty display this message
         if (entries == null || entries.isEmpty()) {
             displayInResults("No entries found for " + date);
             statusBar.setText("No entries found for " + date);
@@ -534,7 +535,7 @@ public class HelloController {
             }
         }
 
-        // If not found print a message
+        // If not found display a message
         if (!found) {
             displayInResults("No journal reflections recorded.");
         }
