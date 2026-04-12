@@ -507,6 +507,31 @@ public class HelloController {
         }
         statusBar.setText("Showing entries for " + date);
     }
+
+
+    @FXML
+    public void handleViewReflections(ActionEvent actionEvent) {
+        showResultsView("Journal Reflections");
+        entriesContainer.getChildren().clear();
+
+        boolean found = false;
+
+        // Loop through all entries and only show reflections
+        for (JournalEntry entry : journal.getAllEntries()) {
+            if (entry instanceof JournalReflectionEntry) {
+                Label label = new Label(entry.displayEntry());
+                label.setWrapText(true);
+                label.setStyle("-fx-padding: 10; -fx-border-color: #eee; -fx-border-width: 0 0 1 0;");
+                entriesContainer.getChildren().add(label);
+                found = true;
+            }
+        }
+
+        if (!found) {
+            displayInResults("No journal reflections recorded.");
+        }
+        statusBar.setText("Showing journal reflections.");
+    }
 }
 
 
