@@ -477,10 +477,23 @@ public class HelloController {
     }
 
     /**
+     * Shows the entries by date search view when button 4 is clicked.
+     * Just switches to the results view and waits for the user to type a date.
+     * This is triggered when the user clicks button 4 in the menu.
+     */
+    @FXML
+    public void handleNavToViewByDate(ActionEvent actionEvent) {
+        showResultsView("Entries by Date");
+        entriesContainer.getChildren().clear();
+        displayInResults("Enter a date above and click Search.");
+        statusBar.setText("Enter a date to search.");
+    }
+
+    /**
      * Shows all entries recorded on a specific date entered by the user.
      * Uses the entriesByDate HashMap for fast lookup.
      * Shows a pop-up alert if the date field is empty.
-     * This is triggered when the user clicks the Search button on button 4.
+     * This is triggered when the user clicks the Search Entries by Date button.
      *
      * @param actionEvent The button click event triggered by the user.
      */
@@ -501,14 +514,12 @@ public class HelloController {
         // Look up entries for that date in the HashMap
         ArrayList<JournalEntry> entries = journal.getEntriesByDate().get(date);
 
-        // If entries don't exist or is empty display this message
         if (entries == null || entries.isEmpty()) {
             displayInResults("No entries found for " + date);
             statusBar.setText("No entries found for " + date);
             return;
         }
 
-        // Display every entry found for that date
         for (JournalEntry entry : entries) {
             Label label = new Label(entry.displayEntry());
             label.setWrapText(true);
