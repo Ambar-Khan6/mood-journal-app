@@ -9,78 +9,107 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.TextField?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.lsandhu.projectgui.HelloController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0"
+            style="-fx-background-color: #1C1C1E;"
+            xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ca.ucalgary.lsandhu.projectgui.HelloController">
     <top>
-        <MenuBar BorderPane.alignment="CENTER">
+        <MenuBar style="-fx-background-color: #141416; -fx-border-color: #3A3A3C; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
             <menus>
-                <Menu mnemonicParsing="false" text="File">
+                <Menu mnemonicParsing="false" text="File" style="-fx-text-fill: #E5E5EA;">
                     <items>
                         <MenuItem mnemonicParsing="false" onAction="#handleSaveToCSV" text="Save to CSV" />
                         <MenuItem mnemonicParsing="false" onAction="#handleLoadFromCSV" text="Load from CSV" />
                         <MenuItem mnemonicParsing="false" text="Close" />
                     </items>
                 </Menu>
-                <Menu mnemonicParsing="false" text="Help">
+                <Menu mnemonicParsing="false" text="Help" style="-fx-text-fill: #E5E5EA;">
                     <items>
-                        <MenuItem mnemonicParsing="false" onAction="#handleAbout" text="About" />                    </items>
+                        <MenuItem mnemonicParsing="false" onAction="#handleAbout" text="About" />
+                    </items>
                 </Menu>
             </menus>
         </MenuBar>
     </top>
     <left>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="280.0" BorderPane.alignment="CENTER">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="235.0"
+                    style="-fx-background: #141416; -fx-background-color: #141416; -fx-border-color: #3A3A3C; -fx-border-width: 0 1 0 0;"
+                    BorderPane.alignment="CENTER">
             <content>
-                <VBox spacing="20.0">
+                <VBox spacing="6.0" style="-fx-background-color: #141416;">
                     <children>
-                        <Label text="Menu">
-                            <font>
-                                <Font name="System Bold" size="14.0" />
-                            </font>
-                        </Label>
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddMood" text="1. Add Mood Log" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddReflection" text="2. Add Reflection" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewAllEntries" text="3. View All Entries" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToViewByDate" text="4. View by Date" />                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewMoodLogs" text="5. View Mood Logs" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewReflections" text="6. View Reflections" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodWeek" text="7. Avg Mood (Week)" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodMonth" text="8. Avg Mood (Month)" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleFrequentEmotions" text="9. Frequent Emotions" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleBestWorstDays" text="10. Best/Worst Days" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleMoodTrend" text="11. Mood Trend" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleMoodStreaks" text="12. Mood Streaks" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handlePredictMood" text="13. Predict Mood" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleCopingStrategies" text="14. Coping Strategies" />
-                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleExit" text="15. Exit" />                    </children>
+                        <Label text="NAVIGATION"
+                               style="-fx-text-fill: #A8D8DC; -fx-font-size: 10px; -fx-padding: 0 0 6 4;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddMood" text="Add Mood Log"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToAddReflection" text="Add Reflection"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewAllEntries" text="View All Entries"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleNavToViewByDate" text="View by Date"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewMoodLogs" text="View Mood Logs"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleViewReflections" text="View Reflections"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodWeek" text="Avg Mood (Week)"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleAvgMoodMonth" text="Avg Mood (Month)"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleFrequentEmotions" text="Frequent Emotions"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleBestWorstDays" text="Best / Worst Days"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleMoodTrend" text="Mood Trend"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleMoodStreaks" text="Mood Streaks"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handlePredictMood" text="Predict Mood"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleCopingStrategies" text="Coping Strategies"
+                                style="-fx-background-color: #2C2C2E; -fx-text-fill: #E5E5EA; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                        <Button maxWidth="1.8E308" mnemonicParsing="false" onAction="#handleExit" text="Exit"
+                                style="-fx-background-color: #F2A7BB; -fx-text-fill: #1C1C1E; -fx-border-color: #F2A7BB; -fx-border-width: 1; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 13px; -fx-padding: 10 14 10 14; -fx-cursor: hand;" />
+                    </children>
                     <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        <Insets bottom="20.0" left="14.0" right="14.0" top="20.0" />
                     </padding>
                 </VBox>
             </content>
         </ScrollPane>
     </left>
     <center>
-        <VBox spacing="15.0" BorderPane.alignment="CENTER">
+        <VBox spacing="18.0" style="-fx-background-color: #1C1C1E;" BorderPane.alignment="CENTER">
             <children>
-                <Label text="Mood Journal">
-                    <font>
-                        <Font name="System Bold" size="24.0" />
-                    </font>
-                </Label>
 
-                <VBox fx:id="inputArea" spacing="10.0" style="-fx-background-color: #f4f4f4; -fx-padding: 10; -fx-border-color: #cccccc;">
+                <HBox spacing="10.0">
                     <children>
-                        <Label text="Log Entry Details" />
+                        <Label text="Mood"
+                               style="-fx-text-fill: #FFFFFF; -fx-font-size: 32px;" />
+                        <Label text="Journal"
+                               style="-fx-text-fill: #A8D8DC; -fx-font-size: 32px; -fx-font-style: italic;" />
+                    </children>
+                </HBox>
+
+                <VBox fx:id="inputArea" spacing="12.0"
+                      style="-fx-background-color: #2C2C2E; -fx-padding: 20; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 14; -fx-background-radius: 14;">
+                    <children>
+                        <Label text="LOG ENTRY DETAILS"
+                               style="-fx-text-fill: #A8D8DC; -fx-font-size: 10px;" />
                         <HBox spacing="10.0">
                             <children>
-                                <TextField fx:id="dateInput" prefWidth="120.0" promptText="YYYY-MM-DD" />
-                                <TextField fx:id="moodInput" prefWidth="100.0" promptText="Rating (1.0-10.0)" />
-                                <ComboBox fx:id="emotionComboBox" prefWidth="150.0" promptText="Select Emotion" />
-                                <Button mnemonicParsing="false" onAction="#handleAddMoodLog" text="Submit" />
+                                <TextField fx:id="dateInput" prefWidth="130.0" promptText="YYYY-MM-DD"
+                                           style="-fx-background-color: #1C1C1E; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #E5E5EA; -fx-prompt-text-fill: #636366; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" />
+                                <TextField fx:id="moodInput" prefWidth="130.0" promptText="Rating (1.0-10.0)"
+                                           style="-fx-background-color: #1C1C1E; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #E5E5EA; -fx-prompt-text-fill: #636366; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" />
+                                <ComboBox fx:id="emotionComboBox" prefWidth="160.0" promptText="Select Emotion"
+                                          style="-fx-background-color: #1C1C1E; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 13px;" />
+                                <Button mnemonicParsing="false" onAction="#handleAddMoodLog" text="Submit"
+                                        style="-fx-background-color: #A8D8DC; -fx-text-fill: #1C1C1E; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 13px; -fx-padding: 9 22 9 22; -fx-cursor: hand;" />
                             </children>
                         </HBox>
                     </children>
@@ -88,35 +117,38 @@
 
                 <HBox spacing="10.0">
                     <children>
-                        <TextField fx:id="searchDateInput" prefWidth="180.0" promptText="Search by date (YYYY-MM-DD)" />
-                        <Button mnemonicParsing="false" onAction="#handleViewEntriesByDate" text="Search Entries by Date" />
+                        <TextField fx:id="searchDateInput" prefWidth="220.0" promptText="Search by date (YYYY-MM-DD)"
+                                   style="-fx-background-color: #2C2C2E; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #E5E5EA; -fx-prompt-text-fill: #636366; -fx-font-size: 13px; -fx-padding: 9 12 9 12;" />
+                        <Button mnemonicParsing="false" onAction="#handleViewEntriesByDate" text="Search Entries by Date"
+                                style="-fx-background-color: transparent; -fx-text-fill: #F2A7BB; -fx-border-color: #F2A7BB; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 13px; -fx-padding: 9 18 9 18; -fx-cursor: hand;" />
                     </children>
                 </HBox>
 
                 <VBox fx:id="resultsArea" spacing="10.0" VBox.vgrow="ALWAYS">
                     <children>
-                        <Label fx:id="resultsHeader" text="Journal Entries:">
-                            <font>
-                                <Font name="System Bold" size="14.0" />
-                            </font>
-                        </Label>
-                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                        <Label fx:id="resultsHeader" text="Journal Entries:"
+                               style="-fx-text-fill: #AEAEB2; -fx-font-size: 13px; -fx-font-style: italic;" />
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
+                                    style="-fx-background: #1C1C1E; -fx-background-color: #1C1C1E; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 12;">
                             <content>
-                                <VBox fx:id="entriesContainer" spacing="10.0" style="-fx-padding: 10;" />
+                                <VBox fx:id="entriesContainer" spacing="10.0"
+                                      style="-fx-padding: 14; -fx-background-color: #1C1C1E;" />
                             </content>
                         </ScrollPane>
                     </children>
                 </VBox>
             </children>
             <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
             </padding>
         </VBox>
     </center>
     <bottom>
-        <Label fx:id="statusBar" text="Ready" BorderPane.alignment="CENTER_LEFT">
+        <Label fx:id="statusBar" text="Ready"
+               style="-fx-text-fill: #636366; -fx-font-size: 12px; -fx-background-color: #141416; -fx-border-color: #3A3A3C; -fx-border-width: 1 0 0 0;"
+               BorderPane.alignment="CENTER_LEFT">
             <padding>
-                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                <Insets bottom="6.0" left="16.0" right="16.0" top="6.0" />
             </padding>
         </Label>
     </bottom>
