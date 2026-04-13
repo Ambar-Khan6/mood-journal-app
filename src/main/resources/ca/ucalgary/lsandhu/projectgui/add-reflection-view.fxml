@@ -6,34 +6,43 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox spacing="20.0" prefWidth="500.0" prefHeight="250.0"
+<VBox spacing="16.0" prefWidth="500.0" prefHeight="300.0"
+      style="-fx-background-color: #1C1C1E;"
       xmlns="http://javafx.com/javafx/25"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ca.ucalgary.lsandhu.projectgui.AddReflectionController">
-
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
     </padding>
 
-    <Label text="Add Journal Reflection">
-        <font>
-            <Font name="System Bold" size="18.0" />
-        </font>
-    </Label>
-
-    <Label text="Date" />
-    <TextField fx:id="reflectionDateInput" prefWidth="460.0" promptText="YYYY-MM-DD" />
-
-    <Label text="Reflection" />
-    <TextField fx:id="reflectionTextInput" prefWidth="460.0" promptText="Enter your reflection here..." />
-
-    <HBox spacing="10.0">
-        <Button mnemonicParsing="false" onAction="#handleSubmit" text="Submit" />
-        <Button mnemonicParsing="false" onAction="#handleCancel" text="Cancel" />
+    <HBox spacing="8.0">
+        <children>
+            <Label text="Add Journal"
+                   style="-fx-text-fill: #FFFFFF; -fx-font-size: 22px;" />
+            <Label text="Reflection"
+                   style="-fx-text-fill: #A8D8DC; -fx-font-size: 22px; -fx-font-style: italic;" />
+        </children>
     </HBox>
 
-    <Label fx:id="statusLabel" text="" />
+    <Label text="DATE"
+           style="-fx-text-fill: #A8D8DC; -fx-font-size: 10px; -fx-padding: 6 0 0 0;" />
+    <TextField fx:id="reflectionDateInput" prefWidth="460.0" promptText="YYYY-MM-DD"
+               style="-fx-background-color: #2C2C2E; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #E5E5EA; -fx-prompt-text-fill: #636366; -fx-font-size: 13px; -fx-padding: 10 14 10 14;" />
+
+    <Label text="REFLECTION"
+           style="-fx-text-fill: #A8D8DC; -fx-font-size: 10px; -fx-padding: 4 0 0 0;" />
+    <TextField fx:id="reflectionTextInput" prefWidth="460.0" promptText="Enter your reflection here..."
+               style="-fx-background-color: #2C2C2E; -fx-border-color: #3A3A3C; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #E5E5EA; -fx-prompt-text-fill: #636366; -fx-font-size: 13px; -fx-padding: 10 14 10 14;" />
+
+    <HBox spacing="12.0" style="-fx-padding: 6 0 0 0;">
+        <Button mnemonicParsing="false" onAction="#handleSubmit" text="Submit"
+                style="-fx-background-color: #A8D8DC; -fx-text-fill: #1C1C1E; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 13px; -fx-padding: 10 30 10 30; -fx-cursor: hand;" />
+        <Button mnemonicParsing="false" onAction="#handleCancel" text="Cancel"
+                style="-fx-background-color: transparent; -fx-text-fill: #F2A7BB; -fx-border-color: #F2A7BB; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 13px; -fx-padding: 10 30 10 30; -fx-cursor: hand;" />
+    </HBox>
+
+    <Label fx:id="statusLabel" text=""
+           style="-fx-text-fill: #636366; -fx-font-size: 12px;" />
 
 </VBox>
