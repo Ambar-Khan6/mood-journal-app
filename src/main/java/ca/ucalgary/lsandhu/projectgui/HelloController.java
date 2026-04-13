@@ -583,6 +583,32 @@ public class HelloController {
     }
 
     /**
+     * Shows an About popup with the authors info when Help > About is clicked.
+     */
+    @FXML
+    public void handleAbout(ActionEvent actionEvent) {
+
+        // Create an information popup
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("About");
+        alert.setHeaderText("Mood Journal v1.0");
+
+        // Set the content with all three authors names and emails
+        alert.setContentText(
+                "Authors:\n" +
+                        "Lekha Sandhu — lekha.sandhu@ucalgary.ca\n" +
+                        "Sahaj Kaur — sahaj.kaur1@ucalgary.ca\n" +
+                        "Ambar Khan — ambar.khan@ucalgary.ca\n\n" +
+                        "Tutorial: T08\n" +
+                        "Course: CPSC 233\n\n" +
+                        "This is a mood tracking journal application."
+        );
+
+        // Show the popup and wait for the user to click OK
+        alert.showAndWait();
+    }
+
+    /**
      * Closes the application when the Exit button is clicked.
      */
     @FXML
